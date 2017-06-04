@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+  PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+  "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+  <context id="DB2Tables" targetRuntime="org.okcoder.mybatis.generator.extend.MyIntrospectedTableMyBatis3Impl">  
+ 	<plugin type="org.mybatis.generator.plugins.RenameExampleClassPlugin">
+    	<property name="searchString" value="Example"/>
+    	<property name="replaceString" value="Criteria"/>
+	</plugin>
+
+    <jdbcConnection driverClass="org.h2.Driver"
+        connectionURL="jdbc:h2:mem:todo;DB_CLOSE_DELAY=-1;INIT=create table if not exists item(item_cd varchar(20) primary key, item_name varchar(300) not null, created_user_id varchar(100), created_at timestamp, updated_user_id varchar(100), updated_at timestamp)"
+        userId="sa"
+        password="">
+    </jdbcConnection>
+
+    <javaTypeResolver >
+      <property name="forceBigDecimals" value="false" />
+    </javaTypeResolver>
+
+    <javaModelGenerator targetPackage="org.okcoder.mybatis_generator_sample.domain.entity" targetProject="..\mybatis-generator-sample\src\generated\java">
+      <property name="enableSubPackages" value="false" />
+      <property name="trimStrings" value="true" />
+      <property name="rootClass" value="org.okcoder.fw.domain.entity.AbstractEntity"/>
+    </javaModelGenerator>
+
+    <sqlMapGenerator targetPackage="org.okcoder.mybatis_generator_sample.domain.repository"  targetProject="..\mybatis-generator-sample\src\generated\resources">
+      <property name="enableSubPackages" value="false" />
+    </sqlMapGenerator>
+
+    <javaClientGenerator type="XMLMAPPER" targetPackage="org.okcoder.mybatis_generator_sample.domain.repository"  targetProject="..\mybatis-generator-sample\src\generated\java">
+      <property name="enableSubPackages" value="false" />
+      <property name="rootInterface" value="org.okcoder.fw.domain.repository.EntityMapper"/>
+    </javaClientGenerator>
+ 	<table tableName="%" schema="public"></table>
+  </context>
+</generatorConfiguration>
