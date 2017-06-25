@@ -4,7 +4,7 @@ import java.util.Date;
 
 public abstract class AbstractEntity {
 
-	private int count;
+	private int currendRecordCount;
 	
     /**
      *
@@ -40,12 +40,12 @@ public abstract class AbstractEntity {
 		this.updateTime = updateTime;
 	}
 
-	public int getCount() {
-		return count;
+	public int getCurrendRecordCount() {
+		return currendRecordCount;
 	}
 
-	public void setCount(int count) {
-		this.count = count;
+	public void setCurrendRecordCount(int currendRecordCount) {
+		this.currendRecordCount = currendRecordCount;
 	}
 
 }
